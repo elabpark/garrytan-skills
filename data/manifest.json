@@ -12,9 +12,10 @@
       "status": "done",
       "transcript": "transcripts/001_ZVpVvGWy46Q_change-the-game-before-the-game-changes-you.md",
       "skill": "skills/change-the-game-before-the-game-changes-you/SKILL.md",
-      "processed_at": "2026-12-14T20:19:25+09:00",
+      "processed_at": "2026-12-14T20:24:40+09:00",
       "note": null,
-      "seq": 1
+      "seq": 1,
+      "prd": "skills/change-the-game-before-the-game-changes-you/PRD.md"
     },
     {
       "id": "QFNFA8cV4sA",

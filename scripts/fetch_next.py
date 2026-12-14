@@ -109,15 +109,18 @@ def main() -> None:
             continue
         path = write_transcript(v, segs, lang)
         chars = sum(len(s["text"]) for s in segs)
+        slug = slugify(v["title"])
         v["status"] = "transcribed"
+        v["slug"] = slug
         v["transcript"] = str(path.relative_to(ROOT)).replace("\\", "/")
-        v["skill"] = f"skills/{slugify(v['title'])}/SKILL.md"
+        v["prd"] = f"skills/{slug}/PRD.md"
+        v["skill"] = f"skills/{slug}/SKILL.md"
         v["processed_at"] = datetime.now(KST).isoformat(timespec="seconds")
         picked.append({
             "seq": v["seq"], "id": v["id"], "title": v["title"], "url": v["url"],
             "duration_s": v["duration_s"], "language": lang, "segments": len(segs),
             "chars": chars, "transcript": v["transcript"],
-            "skill_slug": slugify(v["title"]), "skill_path": v["skill"],
+            "skill_slug": slug, "prd_path": v["prd"], "skill_path": v["skill"],
         })
 
     MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
