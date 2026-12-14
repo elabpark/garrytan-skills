@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "data" / "manifest.json"
-VAULT = Path(os.environ.get("GARRYTAN_VAULT", r"D:/obsidian/GarryTan"))
+VAULT = Path(os.environ.get("GARRYTAN_VAULT", r"D:/obsidian/YouTube/GarryTan"))
 KST = timezone(timedelta(hours=9))
 
 
